@@ -41,6 +41,6 @@ Publications
 
 Contact
 ======
-* **Email:** ziziye119@outlook.com
+* **Email:** ziziye119@gmail.com
 * **ORCID:** 0009-0001-5618-0819
 * **GitHub:** ziyeAnn
