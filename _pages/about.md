@@ -53,6 +53,6 @@ I am particularly interested in integrating emerging AI technologies into progra
 
 For academic inquiries, research collaboration, or other professional matters, please feel free to contact me.
 
-- **Email:** [ziziye119@outlook.com](mailto:ziziye119@outlook.com)
+- **Email:** [ziziye119@gmail.com](mailto:ziziye119@gmail.com)
 - **ORCID:** [0009-0001-5618-0819](https://orcid.org/0009-0001-5618-0819)
 - **GitHub:** [ziyeAnn](https://github.com/ziyeAnn)

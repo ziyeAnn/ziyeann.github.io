@@ -1,18 +1,15 @@
 # Authors
+# Only used when a page sets `author:` in its front matter.
+# The default profile comes from `author:` in _config.yml.
 
-Name Name:
-  name        : "Name Name"
-  uri         : "https://name.com"
-  email       : "name@name.com"
-  bio         : "This is the first name."
-  avatar      : "bio-photo-2.jpg"
-  twitter     : "name"
-  google_plus : "Name"
-
-Name2 Name2:
-  name        : "Name2 Name2"
-  email       : "name2@name2.com"
-  bio         : "I ordered what?"
-  avatar      : "bio-photo.jpg"
-  twitter     : "name2"
-  google_plus : "Name"
+"Jiayu Fang":
+  name        : "Jiayu Fang"
+  uri         : "https://ziyeann.github.io"
+  email       : "ziziye119@gmail.com"
+  bio         : "Lecturer | AI in Education | Educational Technology"
+  avatar      : "profile.jpg"
+  location    : "Chongqing, China"
+  employer    : "Chongqing College of Mobile Communication"
+  orcid       : "https://orcid.org/0009-0001-5618-0819"
+  github      : "ziyeAnn"
+  linkedin    : "jiayu-fang-579989258"
