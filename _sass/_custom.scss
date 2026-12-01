@@ -298,3 +298,38 @@ img.author__avatar:hover {
   .page__title { font-size: 1.7rem !important; }
   .archive__item { padding: 1.1em 1.2em !important; }
 }
+
+/* ---------- 10. Wider, airier masthead ---------- */
+
+/* 宽屏时把导航容器也放宽 */
+@media screen and (min-width: 925px) {
+  .masthead__inner-wrap {
+    max-width: 1440px !important;
+    padding-left: 2.5rem !important;
+    padding-right: 2.5rem !important;
+  }
+}
+
+/* 导航项均匀铺开，不再缩成左侧一小块 */
+@media screen and (min-width: 600px) {
+  .greedy-nav .visible-links {
+    display: flex !important;
+    width: calc(100% - 7rem) !important;
+    align-items: center;
+    justify-content: space-between !important;
+  }
+
+  .greedy-nav .visible-links > li {
+    display: block !important;
+    background: transparent !important;
+  }
+
+  .greedy-nav .visible-links > li > a {
+    margin: 0 1.2rem !important;
+    padding: .75rem 0 !important;
+  }
+
+  .greedy-nav .visible-links > li:first-child > a { margin-left: 0 !important; }
+  .greedy-nav .visible-links > li:last-child > a  { margin-right: 0 !important; }
+}
+
