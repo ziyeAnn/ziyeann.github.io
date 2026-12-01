@@ -1,198 +1,300 @@
+/* ==========================================================
+   Jiayu Fang | Academic website — refined visual system
+   Loaded via @import "custom" at the end of assets/css/main.scss
+   Pure CSS on purpose so it compiles unchanged through Jekyll Sass.
+   ========================================================== */
 
-/* ==========================================
-   Jiayu Fang | Academic Website
-   Elegant Academic Design
-   ========================================== */
-
-/* 1. Color palette */
+/* ---------- 1. Palette (light is the default) ---------- */
 :root {
-  --academic-bg: #fbfbf9;
-  --academic-white: #ffffff;
-  --academic-navy: #203b56;
-  --academic-text: #344252;
-  --academic-muted: #788493;
-  --academic-accent: #a34c5b;
-  --academic-border: #e5e8ec;
+  --aw-bg:            #f6f7f5;
+  --aw-surface:       #ffffff;
+  --aw-surface-2:     #eef1ef;
+  --aw-text:          #1f2a35;
+  --aw-text-light:    #5d6b78;
+  --aw-muted:         #8693a0;
+  --aw-border:        #e1e6e8;
+  --aw-accent:        #2c5f75;
+  --aw-accent-hover:  #1c4658;
+  --aw-accent-soft:   rgba(44, 95, 117, .09);
+  --aw-shadow:        0 12px 34px rgba(22, 38, 52, .09);
+  --aw-shadow-sm:     0 2px 12px rgba(22, 38, 52, .05);
+
+  --global-bg-color:              var(--aw-bg);
+  --global-text-color:            var(--aw-text);
+  --global-text-color-light:      var(--aw-text-light);
+  --global-link-color:            var(--aw-accent);
+  --global-link-color-hover:      var(--aw-accent-hover);
+  --global-link-color-visited:    var(--aw-accent);
+  --global-masthead-link-color:   var(--aw-text);
+  --global-masthead-link-color-hover: var(--aw-accent);
+  --global-border-color:          var(--aw-border);
+  --global-dark-border-color:     #c9d1d5;
+  --global-footer-bg-color:       var(--aw-surface-2);
+  --global-code-background-color: #f0f3f2;
+  --global-code-text-color:       var(--aw-text);
+  --global-base-color:            var(--aw-accent);
 }
 
-/* 2. Global layout */
-html {
-  scroll-behavior: smooth;
+html[data-theme="dark"] {
+  --aw-bg:            #12171c;
+  --aw-surface:       #1a222a;
+  --aw-surface-2:     #171e25;
+  --aw-text:          #e6ecf0;
+  --aw-text-light:    #a9b6c2;
+  --aw-muted:         #8795a2;
+  --aw-border:        #2b3741;
+  --aw-accent:        #8fb9cd;
+  --aw-accent-hover:  #b6d7e6;
+  --aw-accent-soft:   rgba(143, 185, 205, .13);
+  --aw-shadow:        0 14px 38px rgba(0, 0, 0, .34);
+  --aw-shadow-sm:     0 2px 12px rgba(0, 0, 0, .22);
+
+  --global-bg-color:              var(--aw-bg);
+  --global-text-color:            var(--aw-text);
+  --global-text-color-light:      var(--aw-text-light);
+  --global-link-color:            var(--aw-accent);
+  --global-link-color-hover:      var(--aw-accent-hover);
+  --global-link-color-visited:    var(--aw-accent);
+  --global-masthead-link-color:   var(--aw-text);
+  --global-masthead-link-color-hover: var(--aw-accent);
+  --global-border-color:          var(--aw-border);
+  --global-dark-border-color:     #3a4752;
+  --global-footer-bg-color:       var(--aw-surface-2);
+  --global-code-background-color: #1c252d;
+  --global-code-text-color:       var(--aw-text);
+  --global-base-color:            var(--aw-accent);
 }
+
+/* ---------- 2. Global typography ---------- */
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--academic-bg) !important;
-  color: var(--academic-text);
-  font-family: -apple-system, BlinkMacSystemFont,
-    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.8;
-  letter-spacing: 0.01em;
+  background: var(--aw-bg) !important;
+  color: var(--aw-text) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  line-height: 1.78;
+  letter-spacing: .005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* 3. Main navigation */
+::selection { background: var(--aw-accent-soft); }
+
+a, a:visited { color: var(--aw-accent); }
+
+/* ---------- 3. Masthead ---------- */
 .masthead {
-  background: rgba(255, 255, 255, 0.97) !important;
-  border-bottom: 1px solid var(--academic-border);
+  background: var(--aw-surface) !important;
+  border-bottom: 1px solid var(--aw-border) !important;
+  backdrop-filter: saturate(150%) blur(10px);
 }
 
-.masthead__inner-wrap {
-  padding-top: 0.7em;
-  padding-bottom: 0.7em;
-}
-
-.greedy-nav {
-  background: transparent !important;
-}
+.greedy-nav { background: transparent !important; }
 
 .greedy-nav a {
-  color: var(--academic-navy) !important;
-  font-size: 0.85em;
+  color: var(--aw-text-light) !important;
+  font-size: .84rem;
   font-weight: 500;
-  transition: color 0.2s ease;
+  letter-spacing: .02em;
+  transition: color .2s ease;
 }
 
-.greedy-nav a:hover {
-  color: var(--academic-accent) !important;
-}
+.greedy-nav a:hover,
+.greedy-nav .active a,
+.greedy-nav a.active { color: var(--aw-accent) !important; }
 
 .masthead__menu-item--lg a {
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  color: var(--aw-text) !important;
+  font-weight: 600;
+  letter-spacing: -.01em;
 }
 
-/* 4. Main content */
-#main {
-  background: transparent;
+/* ---------- 4. Profile sidebar ---------- */
+.sidebar { background: transparent !important; }
+
+.author__avatar img,
+img.author__avatar {
+  display: block;
+  width: 150px !important;
+  height: 178px !important;
+  max-width: 150px !important;
+  object-fit: cover;
+  object-position: center 16%;
+  padding: 0 !important;
+  border: 1px solid var(--aw-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--aw-shadow);
+  filter: saturate(.7) contrast(1.02) brightness(.99);
+  transition: transform .35s ease, box-shadow .35s ease, filter .35s ease;
 }
 
-.page {
-  padding-top: 2em;
-}
-
-.page__content {
-  font-size: 0.92em;
-  color: var(--academic-text);
-  line-height: 1.9;
-}
-
-.page__title {
-  color: var(--academic-navy);
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  margin-bottom: 1.2em;
-}
-
-/* 5. Academic headings */
-.page__content h2 {
-  color: var(--academic-navy);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.55em;
-  font-weight: 700;
-  margin-top: 2em;
-  margin-bottom: 0.9em;
-  padding-bottom: 0.4em;
-  border-bottom: 1px solid var(--academic-border);
-}
-
-.page__content h3 {
-  color: var(--academic-navy);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.2em;
-  font-weight: 700;
-}
-
-/* 6. Links */
-.page__content a {
-  color: #365f82;
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: all 0.2s ease;
-}
-
-.page__content a:hover {
-  color: var(--academic-accent);
-  border-bottom-color: var(--academic-accent);
-}
-
-/* 7. Lists */
-.page__content ul {
-  padding-left: 1.5em;
-}
-
-.page__content li {
-  margin-bottom: 0.45em;
-}
-
-/* 8. Profile sidebar */
-.author__content {
-  color: var(--academic-text);
+.author__avatar img:hover,
+img.author__avatar:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--aw-shadow);
+  filter: saturate(1) contrast(1.02);
 }
 
 .author__name {
-  color: var(--academic-navy) !important;
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 700;
+  color: var(--aw-text) !important;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 1.32rem !important;
+  font-weight: 500 !important;
+  letter-spacing: -.01em;
 }
 
 .author__bio {
-  color: var(--academic-muted);
+  color: var(--aw-text-light) !important;
+  font-size: .84rem;
   line-height: 1.7;
 }
 
-.author__avatar img {
-  border-radius: 50%;
-  border: 3px solid white;
-  box-shadow: 0 3px 15px rgba(32, 59, 86, 0.10);
+.author__urls li,
+.author__urls a {
+  color: var(--aw-text-light) !important;
+  font-size: .82rem;
 }
 
-/* 9. Publication cards */
+.author__urls a:hover { color: var(--aw-accent) !important; }
+
+/* long affiliation should wrap instead of being clipped */
+.author__desktop {
+  white-space: normal !important;
+  overflow: visible !important;
+  line-height: 1.55;
+}
+
+/* ---------- 5. Headings and body copy ---------- */
+.page__title {
+  color: var(--aw-text) !important;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 2.05rem !important;
+  font-weight: 500 !important;
+  letter-spacing: -.025em;
+  margin-bottom: 1.3em !important;
+}
+
+.page__content,
+.archive__item-body {
+  color: var(--aw-text) !important;
+  font-size: .95rem;
+  line-height: 1.92;
+}
+
+.page__content h2,
+.archive h2,
+.page__content h3 {
+  color: var(--aw-text) !important;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-weight: 500 !important;
+  letter-spacing: -.012em;
+}
+
+.page__content h2,
+.archive h2 {
+  font-size: 1.34rem !important;
+  margin-top: 2.2em !important;
+  margin-bottom: .9em !important;
+  padding-bottom: .5em !important;
+  border-bottom: 1px solid var(--aw-border) !important;
+}
+
+.page__content h3 { font-size: 1.12rem !important; }
+
+.page__content a,
+.archive a {
+  color: var(--aw-accent) !important;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s ease, color .2s ease;
+}
+
+.page__content a:hover,
+.archive a:hover {
+  color: var(--aw-accent-hover) !important;
+  border-bottom-color: var(--aw-accent);
+}
+
+.page__content ul { padding-left: 1.35em; }
+.page__content li { margin-bottom: .5em; }
+.page__content li::marker { color: var(--aw-accent); }
+.page__content strong { color: var(--aw-text) !important; font-weight: 600; }
+
+.teaching-intro {
+  color: var(--aw-text-light) !important;
+  font-size: .95rem;
+  line-height: 1.9;
+  max-width: 46rem;
+  margin: 0 0 2em;
+  padding-left: 1rem;
+  border-left: 2px solid var(--aw-accent);
+}
+
+/* ---------- 6. Cards (publications / teaching entries) ---------- */
 .archive__item {
-  background: var(--academic-white);
-  border: 1px solid var(--academic-border);
-  border-radius: 9px;
-  padding: 1.3em 1.5em;
-  margin-bottom: 1.3em;
-  transition: box-shadow 0.25s ease,
-              transform 0.25s ease;
+  background: var(--aw-surface) !important;
+  border: 1px solid var(--aw-border) !important;
+  border-radius: 12px !important;
+  padding: 1.35em 1.6em !important;
+  margin-bottom: 1.25em !important;
+  box-shadow: var(--aw-shadow-sm);
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
 }
 
 .archive__item:hover {
-  box-shadow: 0 8px 25px rgba(32, 59, 86, 0.07);
   transform: translateY(-2px);
+  box-shadow: var(--aw-shadow);
+  border-color: var(--aw-accent) !important;
 }
 
-.archive__item-title {
-  color: var(--academic-navy);
-  font-family: Georgia, "Times New Roman", serif;
+.archive__item h2.archive__item-title {
+  margin-top: 0 !important;
+  margin-bottom: .4em !important;
+  padding-bottom: .45em !important;
+  border-bottom: 1px solid var(--aw-border) !important;
+  font-size: 1.18rem !important;
 }
 
-/* 10. Footer */
+.archive__item-title,
+.archive__item-title a {
+  color: var(--aw-text) !important;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+
+.archive__item-title a:hover { color: var(--aw-accent) !important; }
+
+.archive__item-excerpt,
+.archive__item p { color: var(--aw-text-light) !important; }
+
+/* ---------- 7. Footer ---------- */
 .page__footer {
-  background: #f2f3f4 !important;
-  color: var(--academic-muted) !important;
-  border-top: 1px solid var(--academic-border);
+  background: var(--aw-surface-2) !important;
+  color: var(--aw-muted) !important;
+  border-top: 1px solid var(--aw-border) !important;
 }
 
-.page__footer a {
-  color: var(--academic-navy) !important;
+.page__footer a { color: var(--aw-accent) !important; }
+
+/* ---------- 8. Scrollbar ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--aw-border);
+  border-radius: 6px;
+  border: 3px solid var(--aw-bg);
 }
 
-/* 11. Responsive design */
+/* ---------- 9. Responsive ---------- */
 @media screen and (max-width: 768px) {
-  .page {
-    padding-top: 1em;
+  .author__avatar img,
+  img.author__avatar {
+    width: 124px !important;
+    height: 148px !important;
+    max-width: 124px !important;
   }
-
-  .page__title {
-    font-size: 1.7em;
-  }
-
-  .page__content h2 {
-    font-size: 1.35em;
-  }
-
-  .archive__item {
-    padding: 1em;
-  }
+  .page__title { font-size: 1.7rem !important; }
+  .archive__item { padding: 1.1em 1.2em !important; }
 }
