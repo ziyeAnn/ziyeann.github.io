@@ -292,9 +292,9 @@ img.author__avatar:hover {
 .masthead {
   width: 100% !important;
   background: var(--aw-surface) !important;
+  border-bottom: 1px solid var(--aw-border) !important;
 }
 
-/* Expand the entire navigation container */
 .masthead .masthead__inner-wrap {
   display: flex !important;
   align-items: center;
@@ -302,7 +302,7 @@ img.author__avatar:hover {
   width: 100% !important;
   max-width: none !important;
   margin: 0 !important;
-  padding: 12px 32px !important;
+  padding: 0 32px !important;
 }
 
 .masthead .masthead__menu {
@@ -313,36 +313,53 @@ img.author__avatar:hover {
   min-width: 0;
 }
 
-.masthead #site-nav {
+/* Main navigation container */
+.masthead #site-nav.static-nav {
   display: flex !important;
   align-items: center;
-  flex: 1 1 auto;
+  justify-content: space-between;
+  box-sizing: border-box;
   width: 100% !important;
-  max-width: none !important;
   min-width: 0;
+  min-height: 70px;
+  gap: 24px;
   background: transparent !important;
 }
 
-/* Navigation links */
-.masthead #site-nav > ul.static-nav-links,
-.masthead #site-nav > ul.visible-links {
+/* Website name — far left */
+.static-nav-brand,
+.static-nav-brand:visited {
+  flex: 0 0 auto;
+  color: var(--aw-text) !important;
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  white-space: nowrap;
+  letter-spacing: -.01em;
+}
+
+.static-nav-brand:hover {
+  color: var(--aw-accent) !important;
+}
+
+/* Navigation links — far right */
+.masthead #site-nav > ul.static-nav-links {
   display: flex !important;
   align-items: center;
   justify-content: flex-end;
-  flex: 1 1 auto;
-  flex-wrap: nowrap;
-  box-sizing: border-box;
-  width: 100% !important;
-  max-width: none !important;
-  margin: 0 !important;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  width: auto !important;
+  min-width: 0;
+  margin: 0 0 0 auto !important;
   padding: 0 !important;
   gap: 32px;
-  list-style: none;
+  list-style: none !important;
   background: transparent !important;
 }
 
-/* Reset inherited table-cell layout */
-.masthead #site-nav > ul > li {
+/* Individual navigation items */
+.masthead #site-nav .static-nav-links > li {
   display: block !important;
   flex: 0 0 auto;
   margin: 0 !important;
@@ -350,57 +367,97 @@ img.author__avatar:hover {
   background: transparent !important;
 }
 
-/* Site name — aligned to the far left */
-.masthead #site-nav > ul > li:first-child {
-  margin-right: auto !important;
-}
-
-.masthead #site-nav > ul > li:first-child a {
-  color: var(--aw-text) !important;
-  font-size: .95rem;
-  font-weight: 600;
-}
-
 /* Navigation link appearance */
-.masthead #site-nav > ul > li > a {
+.static-nav-links > li > a {
+  position: relative;
   display: block;
+  padding: 24px 0 !important;
   margin: 0 !important;
-  padding: 10px 0 !important;
+  color: var(--aw-text-light) !important;
+  font-size: .84rem;
+  font-weight: 500;
+  line-height: 1.4;
   white-space: nowrap;
-  background: transparent !important;
+  text-decoration: none !important;
+  transition: color .2s ease;
 }
 
-/* Disable dropdown / hamburger menu */
-.masthead .greedy-nav > button,
-.masthead .greedy-nav .greedy-nav__toggle,
-.masthead .greedy-nav .hidden-links {
-  display: none !important;
+.static-nav-links > li > a:hover,
+.static-nav-links > li > a.active {
+  color: var(--aw-accent) !important;
+}
+
+/* Active page indicator */
+.static-nav-links > li > a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--aw-accent);
 }
 
 /* Theme toggle */
-.masthead #theme-toggle a {
+.static-nav #theme-toggle a,
+.static-nav #theme-toggle button {
   cursor: pointer;
-  padding: 10px 0 !important;
+  color: var(--aw-text-light) !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-size: .9rem;
 }
 
-/* Mobile layout — keep all navigation links visible */
+.static-nav #theme-toggle a:hover,
+.static-nav #theme-toggle button:hover {
+  color: var(--aw-accent) !important;
+}
+
+/* No dropdown or hamburger menu */
+.masthead .greedy-nav__toggle,
+.masthead .hidden-links {
+  display: none !important;
+}
+
+/* Mobile layout */
 @media (max-width: 600px) {
   .masthead .masthead__inner-wrap {
     padding: 10px 16px !important;
   }
 
-  .masthead #site-nav > ul.static-nav-links,
-  .masthead #site-nav > ul.visible-links {
+  .masthead #site-nav.static-nav {
     flex-wrap: wrap;
+    min-height: 50px;
+    gap: 8px 16px;
+  }
+
+  .masthead #site-nav > ul.static-nav-links {
     column-gap: 16px;
-    row-gap: 4px;
+    row-gap: 0;
   }
 
-  .masthead #site-nav > ul > li > a {
-    font-size: .72rem !important;
+  .static-nav-brand {
+    font-size: .85rem;
   }
 
-  .masthead #site-nav > ul > li:first-child a {
-    font-size: .85rem !important;
+  .static-nav-links > li > a {
+    padding: 10px 0 !important;
+    font-size: .72rem;
   }
 }
+
+/* Small mobile screens */
+@media (max-width: 380px) {
+  .masthead #site-nav.static-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .masthead #site-nav > ul.static-nav-links {
+    justify-content: flex-start;
+    margin-left: 0 !important;
+    gap: 12px;
+  }
+}
+
