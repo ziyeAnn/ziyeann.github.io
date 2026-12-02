@@ -288,23 +288,34 @@ img.author__avatar:hover {
 }
 
 /* ---------- 9. Responsive ---------- */
-@media screen and (max-width: 768px) {
-  .author__avatar img,
-  img.author__avatar {
-    width: 124px !important;
-    height: 148px !important;
-    max-width: 124px !important;
-  }
-  .page__title { font-size: 1.7rem !important; }
-  .archive__item { padding: 1.1em 1.2em !important; }
-}
-
-@media (min-width: 768px) {
-  .masthead .greedy-nav .visible-links > li:first-child {
-    padding-left: 200px;
+@media (min-width: 900px) {
+  /* 让导航铺满整行，屏幕两侧留一点间距 */
+  .masthead .masthead__inner-wrap {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    padding-left: 24px;
+    padding-right: 24px;
   }
 
-  .masthead .greedy-nav .visible-links > li:last-child {
-    padding-right: 200px;
+  .masthead .masthead__menu,
+  .masthead #site-nav {
+    width: 100%;
+  }
+
+  /* 深色背景铺满整条菜单 */
+  .masthead #site-nav .visible-links {
+    box-sizing: border-box;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    padding: 0 12px;
+    background: var(--global-bg-color);
+  }
+
+  /* 名字靠左，把后面所有菜单项推到右边 */
+  .masthead #site-nav .visible-links > li:first-child {
+    margin-right: auto;
+    padding-right: 0;
   }
 }
