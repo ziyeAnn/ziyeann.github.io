@@ -4,8 +4,9 @@ collection: teaching
 type: "Undergraduate course"
 permalink: /teaching/web-backend-programming/
 venue: "Chongqing College of Mobile Communication"
-date: 2025-07-01
+date: 2025-09-01
+date_range: "September 2025 – Present"
 location: "Chongqing, China"
 ---
 
-Undergraduate course in computer science and information technology, taught in the Department of Electronics and Computer Engineering. Part of my teaching portfolio since joining the college in July 2025.
+An undergraduate course in computer science and information technology, taught in the Department of Electronics and Computer Engineering. I have been teaching this course since September 2025.
