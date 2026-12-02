@@ -3,6 +3,7 @@ layout: archive
 title: "CV"
 permalink: /cv/
 author_profile: true
+classes: cv-page
 redirect_from:
   - /resume
 ---
@@ -35,9 +36,11 @@ Teaching
 
 Publications
 ======
-  <ul>{% for post in site.publications reversed %}
+<ul class="cv-publications">
+  {% for post in site.publications reversed %}
     {% include archive-single-cv.html %}
-  {% endfor %}</ul>
+  {% endfor %}
+</ul>
 
 Contact
 ======
