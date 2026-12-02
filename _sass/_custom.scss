@@ -461,3 +461,73 @@ img.author__avatar:hover {
   }
 }
 
+
+
+/* ---------- 10. Compact CV publication cards ---------- */
+
+.cv-publications {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Remove excessive card spacing */
+.cv-publications .archive__item {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 12px 18px !important;
+  margin: 0 0 12px !important;
+  border-radius: 10px !important;
+  box-shadow: var(--aw-shadow-sm);
+}
+
+/* Compact publication titles */
+.cv-publications .archive__item-title,
+.cv-publications h2,
+.cv-publications h3 {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: .95rem !important;
+  font-weight: 500 !important;
+  line-height: 1.6 !important;
+}
+
+/* Reset list spacing */
+.cv-publications li {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+/* Reset outer wrappers */
+.cv-publications .list__item {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Reset paragraph spacing */
+.cv-publications p {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.6 !important;
+}
+
+/* Subtle hover effect */
+.cv-publications .archive__item:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--aw-shadow-sm);
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .cv-publications .archive__item {
+    padding: 10px 14px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .cv-publications .archive__item-title {
+    font-size: .88rem !important;
+  }
+}
+
